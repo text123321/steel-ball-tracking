@@ -1,0 +1,13 @@
+id: hybrid
+name: Hybrid
+name[zh]: 混合钢珠位置
+version: 1.0.0
+icon: ''
+author: text123321
+desc: Low-latency NPU and CPU hybrid steel-ball tracking.
+desc[zh]: 使用 NPU YOLO、模板跟踪和亮度自适应识别钢珠。
+files:
+  - app.yaml
+  - ball_position.py
+  - hybrid_tracker.py
+  - main.py

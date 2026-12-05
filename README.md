@@ -63,6 +63,9 @@
 ├── hybrid_tracker.py    Y / T / E / G 四级检测
 ├── ball_position.py     轴线标定换算、自适应 α-β 滤波
 ├── app.yaml             MaixPy 应用配置
+├── models/yolo26_all_maixcam2_yolo26_640_160/
+│                         比赛时 MaixCam2 上运行的钢球检测模型
+│                         （yolo26_all.mud + npu / vnpu 两个 .axmodel）
 └── docs/
     ├── README_upstream.md   原开源项目自带的说明（2026-07-29 下载到的原始版本）
     ├── README_v1.md         加上串口输出后的第一版说明
@@ -76,7 +79,15 @@ mcu/
 
 ## 7. 运行
 
-在 MaixVision 中打开本目录并运行，启动日志里应出现 `Hybrid detector v1.0`。模型放在板子的 `/root/models/yolo26_all.mud`，模型文件不在仓库里。
+在 MaixVision 中打开本目录并运行，启动日志里应出现 `Hybrid detector v1.0`。
+
+**模型**：`models/yolo26_all_maixcam2_yolo26_640_160/` 下是比赛时板子上实际运行的模型，三个文件要放在一起。`main.py` 在 MaixCam2 上加载的是板子的绝对路径 `/root/models/yolo26_all.mud`，所以首次运行前要把这三个文件拷到板子的 `/root/models/`：
+
+```
+scp models/yolo26_all_maixcam2_yolo26_640_160/* root@<板子IP>:/root/models/
+```
+
+也可以用 MaixVision 左侧的文件管理拖过去。`main.py` 里 MaixCam（一代）用的 480×160 模型没有收录。
 
 ## 8. 致谢与改动说明
 

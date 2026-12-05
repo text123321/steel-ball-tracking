@@ -21,7 +21,7 @@ from typing import Iterable
 
 
 # ----- AP settings: edit these values if needed -----
-AP_SSID = "关注塔菲谢谢喵"
+AP_SSID = "MaixCAM2"
 AP_PASSWORD = "12345678"
 AP_CHANNEL = 6
 AP_IPV4_PREFIX = "10.66.66"

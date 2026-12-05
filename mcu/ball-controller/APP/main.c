@@ -42,6 +42,8 @@ float debug_Last_errorx = 0;
 extern int cx;
 extern int cy;
 
+#if 0
+/* 未被调用；其中对 Motor_pinxyPos 的调用参数个数与定义不符，保留备查，不参与编译 */
 void Car_pinPosyi2(float  x,float y, float tagetx,float tagety,int Car_ACC)
 { 	
  static float  Integral_x,Last_errorx, Integral_y,Last_errory, Integral_z,Last_errorz;
@@ -82,6 +84,7 @@ void Car_pinPosyi2(float  x,float y, float tagetx,float tagety,int Car_ACC)
 		if(VY<-20)VY=-20;
 		Motor_pinxyPos(VX,VY,150); 
 }
+#endif
 
 
 float motorx,motory;

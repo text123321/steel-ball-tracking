@@ -51,9 +51,9 @@
 
 ## 5. 图传
 
-调试时需要在小车行驶中看到摄像头画面。用 MaixCam2 自身开 Wi-Fi 热点，通过 WebRTC 推流，手机连上热点后在浏览器里打开 `10.66.66.1:8000` 就能看实时画面。`main.py` 顶部的 `USE_WEBRTC` 开关控制。
+调试时需要在小车行驶中看到摄像头画面。用 MaixCam2 自身开 Wi-Fi 热点，通过 WebRTC 推流，手机连上热点后在浏览器里打开启动日志里打印的地址（比赛时是 `10.66.66.1:8000`）就能看实时画面。`main.py` 顶部的 `USE_WEBRTC` 开关控制，推流用的是摄像头另开的一路 320×180 通道，检测仍在模型输入分辨率的那一路上做。
 
-【请核对：热点名称、端口和分辨率（320×180）是否和比赛时一致】
+热点由 `tools/maixcam2_start_ap/` 下的脚本开启：`start_ap.py` 把板子切到热点模式（重启后保持），`restore_sta.py` 恢复成连接普通 Wi-Fi。脚本里的 `AP_SSID`、`AP_PASSWORD`、信道和网段可以改。
 
 ## 6. 目录结构
 
@@ -66,6 +66,8 @@
 ├── models/yolo26_all_maixcam2_yolo26_640_160/
 │                         比赛时 MaixCam2 上运行的钢球检测模型
 │                         （yolo26_all.mud + npu / vnpu 两个 .axmodel）
+├── tools/maixcam2_start_ap/
+│                         MaixCam2 开热点（start_ap.py）、恢复普通 Wi-Fi（restore_sta.py）
 └── docs/
     ├── README_upstream.md   原开源项目自带的说明（2026-07-29 下载到的原始版本）
     ├── README_v1.md         加上串口输出后的第一版说明

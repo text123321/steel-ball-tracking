@@ -3,3 +3,22 @@ __pycache__/
 dist/
 .DS_Store
 Thumbs.db
+
+# Keil / STM32 固件编译产物
+mcu/**/PRJ/Objects/
+mcu/**/PRJ/Listings/
+mcu/**/PRJ/DebugConfig/
+mcu/**/PRJ/RTE/
+mcu/**/*.uvguix.*
+mcu/**/*.uvguix
+mcu/**/JLinkLog.txt
+*.hex
+*.axf
+*.o
+*.crf
+*.d
+*.lst
+*.map
+*.dep
+*.lnp
+*.bak
